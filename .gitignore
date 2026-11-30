@@ -1,0 +1,4 @@
+venv/
+group_vars/all/vault.yml
+*.retry
+backups/*.secret
