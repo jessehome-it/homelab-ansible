@@ -1,0 +1,21 @@
+hostname {{ inventory_hostname }}
+service timestamps debug datetime msec
+service timestamps log datetime msec
+{% if 'switches' in group_names %}
+no ip domain-lookup
+{% else %}
+no ip domain lookup
+{% endif %}
+{% for s in ntp_servers | default([]) %}
+ntp server {{ s }}
+{% endfor %}
+line vty 0 4
+ exec-timeout 15 0
+ logging synchronous
+ login local
+ transport input ssh
+line vty 5 15
+ exec-timeout 15 0
+ logging synchronous
+ login local
+ transport input ssh

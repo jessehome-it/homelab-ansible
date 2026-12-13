@@ -1,0 +1,13 @@
+---
+- name: Push baseline
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Apply baseline
+      cisco.ios.ios_config:
+        src: templates/baseline.j2
+      register: baseline_result
+    - name: Save only if changed
+      cisco.ios.ios_config:
+        save_when: always
+      when: baseline_result.changed
